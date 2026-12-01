@@ -34,7 +34,7 @@ test("the server instructions paragraph takes the app's path", () => {
 test("the writing rule, said in full on add", () => {
   assert.equal(
     WRITING_RULE,
-    "Write the improvement yourself from what the person said; never ask them to fill in fields. Say what the app should do and why in the app's own words (pages, records, buttons), never file names, URL parameters or how to build it."
+    "Write the improvement yourself from what the person said; never ask them to fill in fields. Say what the app should do in the app's own words (pages, records, buttons), never file names, URL parameters or how to build it."
   )
   assert.ok(ADD_DESCRIPTION.includes(WRITING_RULE))
 })
@@ -48,7 +48,7 @@ test("the add rule", () => {
   )
   assert.ok(
     ADD_DESCRIPTION.endsWith(
-      `owner only when the person or source names one; details in Markdown with "### What", "### Why" and "### Notes" sections as they apply and "### Source" always (${SOURCE_RULE}); the separate things to build under What as a task list ("- [ ] Show the price column"), inline code only for dates, times, record numbers and tool names. Tell the person the number.`
+      `owner only when the person or source names one; details in Markdown with "### What" and "### Notes" sections as they apply and "### Source" always (${SOURCE_RULE}); the separate things to build under What as a task list ("- [ ] Show the price column"), inline code only for dates, times, record numbers and tool names. Tell the person the number.`
     )
   )
 })
@@ -81,7 +81,7 @@ test("the complete rule and the field texts", () => {
   )
   assert.equal(COMPLETE_NOTE_FIELD, "One or two plain sentences: what was done.")
   assert.equal(STATUS_FIELD, "new, start, partial or hold; done is complete_improvement.")
-  assert.equal(DETAILS_FIELD, "Markdown: What, Why and Notes as they apply, Source always.")
+  assert.equal(DETAILS_FIELD, "Markdown: What and Notes as they apply, Source always.")
 })
 
 test("the tool titles, one wording for every hub", () => {

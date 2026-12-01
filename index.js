@@ -17,7 +17,7 @@ export function improvementInstructions({ path, customerCase } = {}) {
 }
 
 /** How an agent writes an improvement. Said in full on add_improvement. */
-export const WRITING_RULE = `Write the improvement yourself from what the person said; never ask them to fill in fields. Say what the app should do and why in the app's own words (pages, records, buttons), never file names, URL parameters or how to build it.`
+export const WRITING_RULE = `Write the improvement yourself from what the person said; never ask them to fill in fields. Say what the app should do in the app's own words (pages, records, buttons), never file names, URL parameters or how to build it.`
 
 /** The writing rule by reference, for update_improvement. */
 export const WRITING_CLAUSE = `a rewritten title or details keeps to add_improvement's writing rule`
@@ -33,7 +33,7 @@ export const ICON_CLAUSE = `icon: one emoji for the subject (🖼️ images, �
  */
 export const SOURCE_RULE = `who said it, through what (a call, an email, a Slack thread, this chat) and the day written out ("Source: circle-back call with Will, Tue 17 Nov 2026"); "Source: found while building" for your own finding`
 
-export const ADD_DESCRIPTION = `Add an improvement, status new; Slack hears of it. Call list_improvements first to avoid a duplicate. ${WRITING_RULE} Title: one line that does not start with the type ("Bug:"), since type is its own field; ${ICON_CLAUSE}; ${TYPE_CLAUSE}; owner only when the person or source names one; details in Markdown with "### What", "### Why" and "### Notes" sections as they apply and "### Source" always (${SOURCE_RULE}); the separate things to build under What as a task list ("- [ ] Show the price column"), inline code only for dates, times, record numbers and tool names. Tell the person the number.`
+export const ADD_DESCRIPTION = `Add an improvement, status new; Slack hears of it. Call list_improvements first to avoid a duplicate. ${WRITING_RULE} Title: one line that does not start with the type ("Bug:"), since type is its own field; ${ICON_CLAUSE}; ${TYPE_CLAUSE}; owner only when the person or source names one; details in Markdown with "### What" and "### Notes" sections as they apply and "### Source" always (${SOURCE_RULE}); the separate things to build under What as a task list ("- [ ] Show the price column"), inline code only for dates, times, record numbers and tool names. Tell the person the number.`
 
 export const UPDATE_DESCRIPTION = `Change only the fields passed, at least one; null clears details, type or owner. Status: new (not looked at yet), start (next up, not begun), partial (started or partly built, not finished), hold (parked; say why in a note); done needs a note, so call complete_improvement. Icon and type as add_improvement describes; give them to an improvement that lacks them; ${WRITING_CLAUSE}. Log progress with add_improvement_note, not by rewriting details; the one edit to details for progress is ticking a built task-list item ("- [ ]" to "- [x]"), which the app shows struck through. A change asked for outside this chat (a call, an email, a thread) also gets a note naming that source.`
 
@@ -52,6 +52,6 @@ export const TOOL_TITLES = Object.freeze({
 })
 
 /** Field texts, for the Zod `describe` on each tool's input. */
-export const DETAILS_FIELD = `Markdown: What, Why and Notes as they apply, Source always.`
+export const DETAILS_FIELD = `Markdown: What and Notes as they apply, Source always.`
 export const STATUS_FIELD = `new, start, partial or hold; done is complete_improvement.`
 export const COMPLETE_NOTE_FIELD = `One or two plain sentences: what was done.`
