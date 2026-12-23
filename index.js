@@ -35,7 +35,7 @@ export const SOURCE_RULE = `who said it, through what (a call, an email, a Slack
 
 export const ADD_DESCRIPTION = `Add an improvement, status new; Slack hears of it. Call list_improvements first to avoid a duplicate. ${WRITING_RULE} Title: one line that does not start with the type ("Bug:"), since type is its own field; ${ICON_CLAUSE}; ${TYPE_CLAUSE}; owner only when the person or source names one; details in Markdown with "### What" and "### Notes" sections as they apply and "### Source" always (${SOURCE_RULE}); the separate things to build under What as a task list ("- [ ] Show the price column"), inline code only for dates, times, record numbers and tool names. Tell the person the number.`
 
-export const UPDATE_DESCRIPTION = `Change only the fields passed, at least one; null clears details, type or owner. Status: new (not looked at yet), start (next up, not begun), partial (started or partly built, not finished), hold (parked; say why in a note); done needs a note, so call complete_improvement. Icon and type as add_improvement describes; give them to an improvement that lacks them; ${WRITING_CLAUSE}. Log progress with add_improvement_note, not by rewriting details; the one edit to details for progress is ticking a built task-list item ("- [ ]" to "- [x]"), which the app shows struck through. A change asked for outside this chat (a call, an email, a thread) also gets a note naming that source.`
+export const UPDATE_DESCRIPTION = `Change only the fields passed, at least one; null clears details, type or owner. Status: new (not looked at yet), start (started: picked to work on next or being built), hold (parked; say why in a note); done needs a note, so call complete_improvement. Icon and type as add_improvement describes; give them to an improvement that lacks them; ${WRITING_CLAUSE}. Log progress with add_improvement_note, not by rewriting details; the one edit to details for progress is ticking a built task-list item ("- [ ]" to "- [x]"), which the app shows struck through. A change asked for outside this chat (a call, an email, a thread) also gets a note naming that source.`
 
 export const NOTE_DESCRIPTION = `Log a note on an improvement: progress, a decision, a finding. Notes are never edited or deleted. Markdown, as add_improvement's details, ending with a "Source:" line: ${SOURCE_RULE}. Attach screenshots in images when you have the file; the body may then be empty.`
 
@@ -53,5 +53,5 @@ export const TOOL_TITLES = Object.freeze({
 
 /** Field texts, for the Zod `describe` on each tool's input. */
 export const DETAILS_FIELD = `Markdown: What and Notes as they apply, Source always.`
-export const STATUS_FIELD = `new, start, partial or hold; done is complete_improvement.`
+export const STATUS_FIELD = `new, start or hold; done is complete_improvement.`
 export const COMPLETE_NOTE_FIELD = `One or two plain sentences: what was done.`

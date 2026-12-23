@@ -63,7 +63,7 @@ test("where an entry came from", () => {
 test("the update rule", () => {
   assert.equal(
     UPDATE_DESCRIPTION,
-    'Change only the fields passed, at least one; null clears details, type or owner. Status: new (not looked at yet), start (next up, not begun), partial (started or partly built, not finished), hold (parked; say why in a note); done needs a note, so call complete_improvement. Icon and type as add_improvement describes; give them to an improvement that lacks them; a rewritten title or details keeps to add_improvement\'s writing rule. Log progress with add_improvement_note, not by rewriting details; the one edit to details for progress is ticking a built task-list item ("- [ ]" to "- [x]"), which the app shows struck through. A change asked for outside this chat (a call, an email, a thread) also gets a note naming that source.'
+    'Change only the fields passed, at least one; null clears details, type or owner. Status: new (not looked at yet), start (started: picked to work on next or being built), hold (parked; say why in a note); done needs a note, so call complete_improvement. Icon and type as add_improvement describes; give them to an improvement that lacks them; a rewritten title or details keeps to add_improvement\'s writing rule. Log progress with add_improvement_note, not by rewriting details; the one edit to details for progress is ticking a built task-list item ("- [ ]" to "- [x]"), which the app shows struck through. A change asked for outside this chat (a call, an email, a thread) also gets a note naming that source.'
   )
 })
 
@@ -80,7 +80,7 @@ test("the complete rule and the field texts", () => {
     'Mark an improvement done with a closing note, logged like add_improvement_note; Slack posts it to the team. The note is one or two plain sentences, as a person would say it to a colleague: what changed, in the app\'s own words. No heading, list, code, file name or restating of the improvement; a last "Source:" line, as add_improvement_note has it, only when the closing was decided somewhere other than this chat. Screenshots go in images.'
   )
   assert.equal(COMPLETE_NOTE_FIELD, "One or two plain sentences: what was done.")
-  assert.equal(STATUS_FIELD, "new, start, partial or hold; done is complete_improvement.")
+  assert.equal(STATUS_FIELD, "new, start or hold; done is complete_improvement.")
   assert.equal(DETAILS_FIELD, "Markdown: What and Notes as they apply, Source always.")
 })
 
