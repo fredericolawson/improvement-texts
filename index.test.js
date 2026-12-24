@@ -79,7 +79,7 @@ test("the note rule", () => {
 test("the complete rule and the field texts", () => {
   assert.equal(
     COMPLETE_DESCRIPTION,
-    'Mark an improvement done with a closing note, logged like add_improvement_note; Slack posts it to the team. The note is one or two plain sentences, as a person would say it to a colleague: what changed, in the app\'s own words. No heading, list, code, file name or restating of the improvement; a last "Source:" line, as add_improvement_note has it, only when the closing was decided somewhere other than this chat. Screenshots go in images.'
+    'Mark an improvement done with a closing note, logged like add_improvement_note; Slack posts it to the team. Always write the note: only a person closing one by hand leaves it out. The note is one or two plain sentences, as a person would say it to a colleague: what changed, in the app\'s own words. No heading, list, code, file name or restating of the improvement; a last "Source:" line, as add_improvement_note has it, only when the closing was decided somewhere other than this chat. Screenshots go in images.'
   )
   assert.equal(COMPLETE_NOTE_FIELD, "One or two plain sentences: what was done.")
   assert.equal(STATUS_FIELD, "new, start or hold; done is complete_improvement, dropped is drop_improvement.")

@@ -7,7 +7,7 @@ The hubs that use it: `rushe-brain-ui`, `stitchhub`, `cj-hub`, `lifted/web-lifte
 ## Use
 
 ```json
-"improvement-texts": "github:fredericolawson/improvement-texts#v2.1.0"
+"improvement-texts": "github:fredericolawson/improvement-texts#v2.2.0"
 ```
 
 ```ts
