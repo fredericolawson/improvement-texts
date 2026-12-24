@@ -14,6 +14,7 @@ export const ADD_DESCRIPTION: string
 export const UPDATE_DESCRIPTION: string
 export const NOTE_DESCRIPTION: string
 export const COMPLETE_DESCRIPTION: string
+export const DROP_DESCRIPTION: string
 export const TOOL_TITLES: Readonly<{
   list_improvements: string
   get_improvement: string
@@ -21,7 +22,9 @@ export const TOOL_TITLES: Readonly<{
   update_improvement: string
   add_improvement_note: string
   complete_improvement: string
+  drop_improvement: string
 }>
 export const DETAILS_FIELD: string
 export const STATUS_FIELD: string
 export const COMPLETE_NOTE_FIELD: string
+export const DROP_NOTE_FIELD: string
